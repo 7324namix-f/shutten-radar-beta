@@ -1,82 +1,1487 @@
 <!doctype html>
 <html lang="ja">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
 <title>出店レーダーβ | あなたに合った出店先だけをAIが探します</title>
+
 <style>
-:root{--green:#0d8b4a;--green2:#eaf7ef;--ink:#17212b;--muted:#64707d;--line:#dfe7e3;--accent:#ff6b00;--bg:#f7faf8}
-*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;color:var(--ink);background:#fff;line-height:1.6}.wrap{max-width:1100px;margin:auto;padding:0 20px}.top{padding:22px 0;border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);z-index:10}.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px}.dot{width:28px;height:28px;border-radius:50%;background:var(--green);display:grid;place-items:center;color:white}.hero{padding:68px 0 42px;background:linear-gradient(180deg,#fff 0%,#f6fbf8 100%)}.grid{display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:center}.badge{display:inline-block;background:var(--green2);color:var(--green);font-weight:700;padding:6px 12px;border-radius:999px;font-size:14px}h1{font-size:46px;line-height:1.18;margin:18px 0 16px;letter-spacing:-.02em}.lead{font-size:19px;color:var(--muted);max-width:680px}.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}.btn{display:inline-block;text-decoration:none;border-radius:10px;padding:14px 20px;font-weight:800}.btn-primary{background:var(--accent);color:#fff}.btn-secondary{border:1px solid var(--line);color:var(--ink);background:#fff}.phone{background:#111;border-radius:34px;padding:10px;box-shadow:0 18px 45px rgba(0,0,0,.18);max-width:370px;margin:auto}.screen{background:#fff;border-radius:26px;padding:20px;min-height:560px}.mini{font-size:12px;color:var(--muted)}.card{border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0}.score{display:inline-block;background:#fff0e7;color:#e45d00;border-radius:999px;padding:4px 8px;font-size:12px;font-weight:800}.section{padding:60px 0}.section h2{font-size:32px;margin:0 0 12px}.sub{color:var(--muted);margin-bottom:28px}.features{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.feature{border:1px solid var(--line);border-radius:14px;padding:18px;background:#fff}.feature b{display:block;margin-bottom:6px}.two{display:grid;grid-template-columns:1fr 1fr;gap:28px}.panel{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:24px}.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}.step{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;text-align:center}.num{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--green);color:#fff;font-weight:800;margin:0 auto 8px}.formbox{background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}label{font-weight:700;font-size:14px}input,select,textarea{font:inherit;border:1px solid #cfd8d3;border-radius:9px;padding:12px;background:#fff}textarea{min-height:100px;resize:vertical}.checkrow{display:flex;gap:8px;align-items:flex-start;font-size:14px;color:var(--muted)}.submit{width:100%;border:0;border-radius:10px;padding:15px;background:var(--green);color:#fff;font-weight:800;font-size:16px;cursor:pointer}.notice{margin-top:18px;padding:16px;border-radius:12px;background:#fff7e8;border:1px solid #f3d9a9;color:#624a1f;font-size:14px}.privacy{font-size:13px;color:var(--muted)}.success{display:none;margin-top:16px;padding:14px;background:var(--green2);border:1px solid #bfe2cc;border-radius:10px;color:#0b6d3b;font-weight:700}.footer{padding:34px 0 60px;color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
-@media (max-width:900px){.grid,.two{grid-template-columns:1fr}.features{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr}.hero{padding-top:40px}h1{font-size:36px}.phone{max-width:100%}}@media(max-width:620px){.features,.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}h1{font-size:32px}.section{padding:42px 0}.section h2{font-size:27px}.wrap{padding:0 16px}}
+:root{
+  --green:#0d8b4a;
+  --green2:#eaf7ef;
+  --ink:#17212b;
+  --muted:#64707d;
+  --line:#dfe7e3;
+  --accent:#ff6b00;
+  --bg:#f7faf8;
+  --error:#b42318;
+  --errorbg:#fff1f0;
+}
+
+*{
+  box-sizing:border-box;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
+body{
+  margin:0;
+  font-family:
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    "Hiragino Kaku Gothic ProN",
+    "Yu Gothic",
+    Meiryo,
+    sans-serif;
+  color:var(--ink);
+  background:#fff;
+  line-height:1.6;
+}
+
+.wrap{
+  max-width:1100px;
+  margin:auto;
+  padding:0 20px;
+}
+
+/* HEADER */
+
+.top{
+  padding:22px 0;
+  border-bottom:1px solid var(--line);
+  position:sticky;
+  top:0;
+  background:rgba(255,255,255,.96);
+  backdrop-filter:blur(8px);
+  z-index:10;
+}
+
+.brand{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-weight:800;
+  font-size:20px;
+}
+
+.dot{
+  width:28px;
+  height:28px;
+  border-radius:50%;
+  background:var(--green);
+  display:grid;
+  place-items:center;
+  color:#fff;
+}
+
+/* HERO */
+
+.hero{
+  padding:68px 0 42px;
+  background:linear-gradient(180deg,#fff 0%,#f6fbf8 100%);
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:1.1fr .9fr;
+  gap:36px;
+  align-items:center;
+}
+
+.badge{
+  display:inline-block;
+  background:var(--green2);
+  color:var(--green);
+  font-weight:700;
+  padding:6px 12px;
+  border-radius:999px;
+  font-size:14px;
+}
+
+h1{
+  font-size:46px;
+  line-height:1.18;
+  margin:18px 0 16px;
+  letter-spacing:-.02em;
+}
+
+.lead{
+  font-size:19px;
+  color:var(--muted);
+  max-width:680px;
+}
+
+.cta{
+  display:flex;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-top:26px;
+}
+
+.btn{
+  display:inline-block;
+  text-decoration:none;
+  border-radius:10px;
+  padding:14px 20px;
+  font-weight:800;
+}
+
+.btn-primary{
+  background:var(--accent);
+  color:#fff;
+}
+
+.btn-secondary{
+  border:1px solid var(--line);
+  color:var(--ink);
+  background:#fff;
+}
+
+/* PHONE SAMPLE */
+
+.phone{
+  background:#111;
+  border-radius:34px;
+  padding:10px;
+  box-shadow:0 18px 45px rgba(0,0,0,.18);
+  max-width:370px;
+  margin:auto;
+}
+
+.screen{
+  background:#fff;
+  border-radius:26px;
+  padding:20px;
+  min-height:560px;
+}
+
+.mini{
+  font-size:12px;
+  color:var(--muted);
+}
+
+.card{
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:16px;
+  margin:12px 0;
+}
+
+.score{
+  display:inline-block;
+  background:#fff0e7;
+  color:#e45d00;
+  border-radius:999px;
+  padding:4px 8px;
+  font-size:12px;
+  font-weight:800;
+}
+
+/* SECTIONS */
+
+.section{
+  padding:60px 0;
+}
+
+.section h2{
+  font-size:32px;
+  margin:0 0 12px;
+}
+
+.sub{
+  color:var(--muted);
+  margin-bottom:28px;
+}
+
+.features{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:16px;
+}
+
+.feature{
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:18px;
+  background:#fff;
+}
+
+.feature b{
+  display:block;
+  margin-bottom:6px;
+}
+
+.two{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:28px;
+}
+
+.panel{
+  background:var(--bg);
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:24px;
+}
+
+.steps{
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  gap:12px;
+}
+
+.step{
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:14px;
+  text-align:center;
+}
+
+.num{
+  width:30px;
+  height:30px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  background:var(--green);
+  color:#fff;
+  font-weight:800;
+  margin:0 auto 8px;
+}
+
+/* FORM */
+
+.formbox{
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:26px;
+}
+
+.formgrid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:16px;
+}
+
+.field{
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+}
+
+.field.full{
+  grid-column:1/-1;
+}
+
+label{
+  font-weight:700;
+  font-size:14px;
+}
+
+input,
+select,
+textarea{
+  font:inherit;
+  border:1px solid #cfd8d3;
+  border-radius:9px;
+  padding:12px;
+  background:#fff;
+}
+
+input:focus,
+select:focus,
+textarea:focus{
+  outline:none;
+  border-color:var(--green);
+  box-shadow:0 0 0 3px rgba(13,139,74,.12);
+}
+
+textarea{
+  min-height:100px;
+  resize:vertical;
+}
+
+.checkrow{
+  display:flex;
+  gap:8px;
+  align-items:flex-start;
+  font-size:14px;
+  color:var(--muted);
+}
+
+.submit{
+  width:100%;
+  border:0;
+  border-radius:10px;
+  padding:15px;
+  background:var(--green);
+  color:#fff;
+  font-weight:800;
+  font-size:16px;
+  cursor:pointer;
+  transition:.15s;
+}
+
+.submit:hover{
+  opacity:.92;
+}
+
+.submit:disabled{
+  cursor:not-allowed;
+  opacity:.55;
+}
+
+.notice{
+  margin-top:18px;
+  padding:16px;
+  border-radius:12px;
+  background:#fff7e8;
+  border:1px solid #f3d9a9;
+  color:#624a1f;
+  font-size:14px;
+}
+
+.privacy{
+  font-size:13px;
+  color:var(--muted);
+}
+
+.message{
+  display:none;
+  margin-top:16px;
+  padding:16px;
+  border-radius:10px;
+  font-weight:700;
+}
+
+.success{
+  background:var(--green2);
+  border:1px solid #bfe2cc;
+  color:#0b6d3b;
+}
+
+.error{
+  background:var(--errorbg);
+  border:1px solid #f1b8b3;
+  color:var(--error);
+}
+
+.footer{
+  padding:34px 0 60px;
+  color:var(--muted);
+  font-size:13px;
+  border-top:1px solid var(--line);
+}
+
+/* MOBILE */
+
+@media(max-width:900px){
+
+  .grid,
+  .two{
+    grid-template-columns:1fr;
+  }
+
+  .features{
+    grid-template-columns:1fr 1fr;
+  }
+
+  .steps{
+    grid-template-columns:1fr;
+  }
+
+  .hero{
+    padding-top:40px;
+  }
+
+  h1{
+    font-size:36px;
+  }
+
+  .phone{
+    max-width:100%;
+  }
+}
+
+@media(max-width:620px){
+
+  .features,
+  .formgrid{
+    grid-template-columns:1fr;
+  }
+
+  .field.full{
+    grid-column:auto;
+  }
+
+  h1{
+    font-size:32px;
+  }
+
+  .section{
+    padding:42px 0;
+  }
+
+  .section h2{
+    font-size:27px;
+  }
+
+  .wrap{
+    padding:0 16px;
+  }
+}
 </style>
+
 <script>
-// Google Apps Scriptをデプロイ後、下のURLだけ差し替えてください。
-const FORM_ENDPOINT = "https://script.google.com/macros/s/AKfycbyMC2Kp_r9x07UyIRbR2_jF9kCkbOi2nbxyXuEr3WmUjnP5d3oQI9VKH5qcOT-SpeW-/exec";
+const FORM_ENDPOINT =
+"https://script.google.com/macros/s/AKfycbyMC2Kp_r9x07UyIRbR2_jF9kCkbOi2nbxyXuEr3WmUjnP5d3oQI9VKH5qcOT-SpeW-/exec";
 </script>
+
 </head>
+
 <body>
-<header class="top"><div class="wrap"><div class="brand"><span class="dot">◎</span>出店レーダーβ</div></div></header>
-<section class="hero"><div class="wrap grid"><div><span class="badge">βモニター募集中</span><h1>あなたに合った<br>出店先だけを、AIが探します。</h1><p class="lead">自治体・地域イベント・商工会・募集サイトなど複数の公開情報を横断し、あなたのキッチンカーに合いそうな出店募集を探してお届けします。</p><div class="cta"><a class="btn btn-primary" href="#entry">無料βモニターに申し込む</a><a class="btn btn-secondary" href="#how">使い方を見る</a></div></div>
-<div class="phone"><div class="screen"><div style="display:flex;justify-content:space-between;align-items:center"><b>出店レーダーβ</b><span class="mini">新着 4件</span></div><div class="card"><span class="score">マッチ度 94%</span><h3>府中ストリートテラス<br>with JAZZ in FUCHU 2026</h3><div class="mini">開催 10/25(土) ・ 締切 9/12 ・ 出店料 10,000〜20,000円</div></div><div class="card"><span class="score">マッチ度 82%</span><h3>地域MUSICフェスタ</h3><div class="mini">開催 9/28(日) ・ 出店料 5,000円</div></div><div class="card"><span class="score">マッチ度 71%</span><h3>公園キッチンカー出店</h3><div class="mini">継続出店型 ・ 条件要確認</div></div><div class="panel" style="margin-top:18px"><b>AIおすすめ理由</b><p class="mini" style="font-size:13px">営業エリア・販売商品・希望出店料に合致。営業許可の地域のみ最終確認が必要です。</p></div></div></div></div></section>
-<section class="section"><div class="wrap"><h2>β版でできること</h2><p class="sub">「募集を探す時間」と「条件を読む手間」を減らします。</p><div class="features"><div class="feature"><b>情報を横断検索</b><span>見落としやすい自治体・地域団体等の募集も探索。</span></div><div class="feature"><b>条件を自動チェック</b><span>営業エリアや販売商品などとの適合度を整理。</span></div><div class="feature"><b>あなた向けに最適化</b><span>希望条件に合う案件だけを優先表示。</span></div><div class="feature"><b>締切前に気づける</b><span>新着案件や期限の近い案件を見逃しにくくします。</span></div></div></div></section>
-<section id="how" class="section" style="background:var(--bg)"><div class="wrap"><h2>ご利用の流れ</h2><p class="sub">β期間中は無料です。</p><div class="steps"><div class="step"><div class="num">1</div><b>登録</b><div class="mini">基本情報を入力</div></div><div class="step"><div class="num">2</div><b>条件設定</b><div class="mini">営業エリア・希望条件</div></div><div class="step"><div class="num">3</div><b>案件探索</b><div class="mini">公開情報を横断</div></div><div class="step"><div class="num">4</div><b>案件をお届け</b><div class="mini">あなた向けに整理</div></div><div class="step"><div class="num">5</div><b>応募・出店へ</b><div class="mini">最終判断は公式要項で</div></div></div></div></section>
-<section class="section"><div class="wrap two"><div class="panel"><h2 style="font-size:26px">βモニター募集概要</h2><p><b>対象</b>：東京都および近郊で活動するキッチンカー事業者</p><p><b>募集数</b>：5〜10店舗程度</p><p><b>料金</b>：無料</p><p><b>期間</b>：2〜4週間程度</p><p class="privacy">β版のため、すべての出店募集の網羅や応募可否、売上等を保証するものではありません。最終的な条件は必ず主催者の公式情報をご確認ください。</p></div><div class="panel"><h2 style="font-size:26px">登録すると</h2><p>✓ あなたの条件に合う募集を定期的にピックアップ</p><p>✓ 出店料・締切・開催日などを整理</p><p>✓ 「なぜおすすめか」をAIが簡潔に説明</p><p>✓ β期間中は無料で利用可能</p></div></div></section>
-<section id="entry" class="section" style="background:var(--bg)"><div class="wrap"><h2>無料βモニター登録</h2><p class="sub">所要時間は約3分です。</p><div class="formbox"><form id="betaForm"><div class="formgrid">
-<div class="field"><label>店舗名・屋号 *</label><input name="shop" required></div>
-<div class="field"><label>ご担当者名 *</label><input name="name" required></div>
-<div class="field"><label>メールアドレス *</label><input name="email" type="email" required></div>
-<div class="field"><label>Instagramアカウント</label><input name="instagram" placeholder="@example"></div>
-<div class="field"><label>主な拠点 *</label><input name="base" placeholder="例：東京都世田谷区" required></div>
-<div class="field"><label>営業可能エリア *</label><input name="area" placeholder="例：東京23区、多摩地域、神奈川県" required></div>
-<div class="field"><label>主な販売商品 *</label><input name="product" placeholder="例：クレープ、コーヒー" required></div>
-<div class="field"><label>営業許可を取得している地域 *</label><input name="license" placeholder="例：東京都、神奈川県" required></div>
-<div class="field"><label>出店可能な曜日 *</label><select name="days" required><option value="">選択してください</option><option>平日中心</option><option>土日祝中心</option><option>曜日問わず</option><option>その他</option></select></div>
-<div class="field"><label>希望する出店タイプ *</label><select name="type" required><option value="">選択してください</option><option>イベント・祭り</option><option>マルシェ</option><option>商業施設</option><option>オフィスランチ</option><option>公園・公共施設</option><option>学校・スポーツイベント</option><option>常設・定期出店</option><option>特にこだわらない</option></select></div>
-<div class="field"><label>出店料の希望上限 *</label><select name="fee" required><option value="">選択してください</option><option>無料のみ</option><option>〜3,000円</option><option>〜5,000円</option><option>〜10,000円</option><option>〜20,000円</option><option>条件次第</option><option>特に上限なし</option></select></div>
-<div class="field"><label>遠征可能範囲</label><select name="distance"><option>未設定</option><option>拠点から30分程度</option><option>拠点から1時間程度</option><option>拠点から2時間程度</option><option>距離はあまり気にしない</option></select></div>
-<div class="field"><label>PL保険</label><select name="pl"><option>未回答</option><option>加入済み</option><option>未加入</option></select></div>
-<div class="field"><label>火器使用</label><select name="fire"><option>未回答</option><option>あり</option><option>なし</option></select></div>
-<div class="field"><label>発電機</label><select name="generator"><option>未回答</option><option>あり</option><option>なし</option></select></div>
-<div class="field"><label>車両のおおよそのサイズ</label><input name="size" placeholder="例：軽バン、1.5t車など"></div>
-<div class="field full"><label>特に探している出店先・ご希望</label><textarea name="wish" placeholder="例：多摩地域の土日イベントを探している、出店料1万円以下希望など"></textarea></div>
-<div class="field full"><label class="checkrow"><input type="checkbox" name="consent" value="yes" required style="width:auto;margin-top:4px">登録情報を、β版の案件マッチング・ご連絡・サービス改善の目的で利用することに同意します。 <a href="./privacy.html" target="_blank" rel="noopener">プライバシーポリシー</a></label></div>
-<div style="position:absolute;left:-9999px" aria-hidden="true"><label>Website<input name="company_website" tabindex="-1" autocomplete="off"></label></div>
-<div class="field full"><button class="submit" id="submitBtn" type="submit">無料βモニターに登録する</button><div id="success" class="success">登録が完了しました。β版のご案内をお待ちください。</div></div>
-</div></form><div class="notice">本サービスは公開情報をもとに出店募集情報を探索・整理する試験サービスです。応募資格、出店可否、売上等を保証するものではありません。</div></div></div></section>
-<footer class="footer"><div class="wrap">© 2026 出店レーダーβ　｜　βテスト用プロトタイプ</div></footer>
+
+<header class="top">
+<div class="wrap">
+<div class="brand">
+<span class="dot">◎</span>
+出店レーダーβ
+</div>
+</div>
+</header>
+
+
+<section class="hero">
+
+<div class="wrap grid">
+
+<div>
+
+<span class="badge">
+βモニター募集中
+</span>
+
+<h1>
+あなたに合った<br>
+出店先だけを、AIが探します。
+</h1>
+
+<p class="lead">
+自治体・地域イベント・商工会・募集サイトなど複数の公開情報を横断し、
+あなたのキッチンカーに合いそうな出店募集を探してお届けします。
+</p>
+
+<div class="cta">
+
+<a class="btn btn-primary" href="#entry">
+無料βモニターに申し込む
+</a>
+
+<a class="btn btn-secondary" href="#how">
+使い方を見る
+</a>
+
+</div>
+
+</div>
+
+
+<div class="phone">
+
+<div class="screen">
+
+<div style="display:flex;justify-content:space-between;align-items:center">
+<b>出店レーダーβ</b>
+<span class="mini">表示イメージ</span>
+</div>
+
+<div class="card">
+
+<span class="score">
+マッチ度 94%
+</span>
+
+<h3>
+あなた向け出店募集
+</h3>
+
+<div class="mini">
+イベント開催日・募集締切・出店料などを整理
+</div>
+
+</div>
+
+
+<div class="card">
+
+<span class="score">
+マッチ度 82%
+</span>
+
+<h3>
+地域イベント・マルシェ
+</h3>
+
+<div class="mini">
+営業エリア・商品ジャンルとの適合度をチェック
+</div>
+
+</div>
+
+
+<div class="card">
+
+<span class="score">
+マッチ度 71%
+</span>
+
+<h3>
+定期キッチンカー出店
+</h3>
+
+<div class="mini">
+応募条件・必要許可などを整理
+</div>
+
+</div>
+
+
+<div class="panel" style="margin-top:18px">
+
+<b>
+AIおすすめ理由
+</b>
+
+<p class="mini" style="font-size:13px">
+営業エリア・販売商品・希望条件などをもとに、
+おすすめ理由を簡潔に整理します。
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<section class="section">
+
+<div class="wrap">
+
+<h2>
+β版でできること
+</h2>
+
+<p class="sub">
+「募集を探す時間」と「条件を読む手間」を減らします。
+</p>
+
+
+<div class="features">
+
+<div class="feature">
+<b>情報を横断検索</b>
+<span>
+自治体・地域団体・イベント等の公開情報を探索。
+</span>
+</div>
+
+<div class="feature">
+<b>条件をチェック</b>
+<span>
+営業エリアや販売商品などとの適合度を整理。
+</span>
+</div>
+
+<div class="feature">
+<b>あなた向けに最適化</b>
+<span>
+希望条件に合う案件を優先してピックアップ。
+</span>
+</div>
+
+<div class="feature">
+<b>締切を見逃しにくく</b>
+<span>
+新着案件や期限の近い案件を整理します。
+</span>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<section
+id="how"
+class="section"
+style="background:var(--bg)"
+>
+
+<div class="wrap">
+
+<h2>
+ご利用の流れ
+</h2>
+
+<p class="sub">
+β期間中は無料です。
+</p>
+
+
+<div class="steps">
+
+<div class="step">
+<div class="num">1</div>
+<b>登録</b>
+<div class="mini">
+基本情報を入力
+</div>
+</div>
+
+<div class="step">
+<div class="num">2</div>
+<b>条件設定</b>
+<div class="mini">
+営業エリア・希望条件
+</div>
+</div>
+
+<div class="step">
+<div class="num">3</div>
+<b>案件探索</b>
+<div class="mini">
+公開情報を横断
+</div>
+</div>
+
+<div class="step">
+<div class="num">4</div>
+<b>案件をお届け</b>
+<div class="mini">
+あなた向けに整理
+</div>
+</div>
+
+<div class="step">
+<div class="num">5</div>
+<b>応募・出店へ</b>
+<div class="mini">
+最終判断は公式要項で
+</div>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<section class="section">
+
+<div class="wrap two">
+
+<div class="panel">
+
+<h2 style="font-size:26px">
+βモニター募集概要
+</h2>
+
+<p>
+<b>対象</b>：
+東京都および近郊で活動するキッチンカー事業者
+</p>
+
+<p>
+<b>募集数</b>：
+5〜10店舗程度
+</p>
+
+<p>
+<b>料金</b>：
+無料
+</p>
+
+<p>
+<b>期間</b>：
+2〜4週間程度
+</p>
+
+<p class="privacy">
+β版のため、
+すべての出店募集の網羅や応募可否、
+売上等を保証するものではありません。
+最終的な条件は必ず主催者の公式情報をご確認ください。
+</p>
+
+</div>
+
+
+<div class="panel">
+
+<h2 style="font-size:26px">
+登録すると
+</h2>
+
+<p>
+✓ あなたの条件に合う募集を定期的にピックアップ
+</p>
+
+<p>
+✓ 出店料・締切・開催日などを整理
+</p>
+
+<p>
+✓ 「なぜおすすめか」を簡潔に説明
+</p>
+
+<p>
+✓ β期間中は無料
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+
+<section
+id="entry"
+class="section"
+style="background:var(--bg)"
+>
+
+<div class="wrap">
+
+<h2>
+無料βモニター登録
+</h2>
+
+<p class="sub">
+所要時間は約3分です。
+</p>
+
+
+<div class="formbox">
+
+<form id="betaForm">
+
+
+<div class="formgrid">
+
+
+<div class="field">
+
+<label>
+店舗名・屋号 *
+</label>
+
+<input
+name="shop"
+required
+maxlength="100"
+>
+
+</div>
+
+
+<div class="field">
+
+<label>
+ご担当者名 *
+</label>
+
+<input
+name="name"
+required
+maxlength="100"
+>
+
+</div>
+
+
+<div class="field">
+
+<label>
+メールアドレス *
+</label>
+
+<input
+name="email"
+type="email"
+required
+maxlength="200"
+>
+
+</div>
+
+
+<div class="field">
+
+<label>
+Instagramアカウント
+</label>
+
+<input
+name="instagram"
+placeholder="@example"
+maxlength="100"
+>
+
+</div>
+
+
+<div class="field">
+
+<label>
+主な拠点 *
+</label>
+
+<input
+name="base"
+placeholder="例：東京都世田谷区"
+required
+maxlength="100"
+>
+
+</div>
+
+
+<div class="field">
+
+<label>
+営業可能エリア *
+</label>
+
+<input
+name="area"
+placeholder="例：東京23区、多摩地域、神奈川県"
+required
+maxlength="300"
+>
+
+</div>
+
+
+<div class="field">
+
+<label>
+主な販売商品 *
+</label>
+
+<input
+name="product"
+placeholder="例：クレープ、コーヒー"
+required
+maxlength="300"
+>
+
+</div>
+
+
+<div class="field">
+
+<label>
+営業許可を取得している地域 *
+</label>
+
+<input
+name="license"
+placeholder="例：東京都、神奈川県"
+required
+maxlength="300"
+>
+
+</div>
+
+
+<div class="field">
+
+<label>
+出店可能な曜日 *
+</label>
+
+<select
+name="days"
+required
+>
+
+<option value="">
+選択してください
+</option>
+
+<option>
+平日中心
+</option>
+
+<option>
+土日祝中心
+</option>
+
+<option>
+曜日問わず
+</option>
+
+<option>
+その他
+</option>
+
+</select>
+
+</div>
+
+
+<div class="field">
+
+<label>
+希望する出店タイプ *
+</label>
+
+<select
+name="type"
+required
+>
+
+<option value="">
+選択してください
+</option>
+
+<option>
+イベント・祭り
+</option>
+
+<option>
+マルシェ
+</option>
+
+<option>
+商業施設
+</option>
+
+<option>
+オフィスランチ
+</option>
+
+<option>
+公園・公共施設
+</option>
+
+<option>
+学校・スポーツイベント
+</option>
+
+<option>
+常設・定期出店
+</option>
+
+<option>
+特にこだわらない
+</option>
+
+</select>
+
+</div>
+
+
+<div class="field">
+
+<label>
+出店料の希望上限 *
+</label>
+
+<select
+name="fee"
+required
+>
+
+<option value="">
+選択してください
+</option>
+
+<option>
+無料のみ
+</option>
+
+<option>
+〜3,000円
+</option>
+
+<option>
+〜5,000円
+</option>
+
+<option>
+〜10,000円
+</option>
+
+<option>
+〜20,000円
+</option>
+
+<option>
+条件次第
+</option>
+
+<option>
+特に上限なし
+</option>
+
+</select>
+
+</div>
+
+
+<div class="field">
+
+<label>
+遠征可能範囲
+</label>
+
+<select
+name="distance"
+>
+
+<option>
+未設定
+</option>
+
+<option>
+拠点から30分程度
+</option>
+
+<option>
+拠点から1時間程度
+</option>
+
+<option>
+拠点から2時間程度
+</option>
+
+<option>
+距離はあまり気にしない
+</option>
+
+</select>
+
+</div>
+
+
+<div class="field">
+
+<label>
+PL保険
+</label>
+
+<select name="pl">
+
+<option>
+未回答
+</option>
+
+<option>
+加入済み
+</option>
+
+<option>
+未加入
+</option>
+
+</select>
+
+</div>
+
+
+<div class="field">
+
+<label>
+火器使用
+</label>
+
+<select name="fire">
+
+<option>
+未回答
+</option>
+
+<option>
+あり
+</option>
+
+<option>
+なし
+</option>
+
+</select>
+
+</div>
+
+
+<div class="field">
+
+<label>
+発電機
+</label>
+
+<select name="generator">
+
+<option>
+未回答
+</option>
+
+<option>
+あり
+</option>
+
+<option>
+なし
+</option>
+
+</select>
+
+</div>
+
+
+<div class="field">
+
+<label>
+車両のおおよそのサイズ
+</label>
+
+<input
+name="size"
+placeholder="例：軽バン、1.5t車など"
+maxlength="100"
+>
+
+</div>
+
+
+<div class="field full">
+
+<label>
+特に探している出店先・ご希望
+</label>
+
+<textarea
+name="wish"
+placeholder="例：多摩地域の土日イベントを探している、出店料1万円以下希望など"
+maxlength="1000"
+></textarea>
+
+</div>
+
+
+<div class="field full">
+
+<label class="checkrow">
+
+<input
+type="checkbox"
+name="consent"
+value="yes"
+required
+style="width:auto;margin-top:4px"
+>
+
+<span>
+登録情報を、
+β版の案件マッチング・ご連絡・サービス改善の目的で利用することに同意します。
+
+<a
+href="./privacy.html"
+target="_blank"
+rel="noopener"
+>
+プライバシーポリシー
+</a>
+
+</span>
+
+</label>
+
+</div>
+
+
+<!-- BOT対策 -->
+<div
+style="position:absolute;left:-9999px"
+aria-hidden="true"
+>
+
+<label>
+Website
+
+<input
+name="company_website"
+tabindex="-1"
+autocomplete="off"
+>
+
+</label>
+
+</div>
+
+
+<div class="field full">
+
+<button
+class="submit"
+id="submitBtn"
+type="submit"
+>
+
+無料βモニターに登録する
+
+</button>
+
+
+<div
+id="successMessage"
+class="message success"
+>
+
+登録を受け付けました。<br>
+ご登録ありがとうございます。<br>
+条件に合いそうな出店募集を確認し、順次ご案内いたします。
+
+</div>
+
+
+<div
+id="errorMessage"
+class="message error"
+>
+
+通信エラーが発生しました。<br>
+通信環境をご確認のうえ、
+時間をおいてもう一度お試しください。
+
+</div>
+
+</div>
+
+
+</div>
+
+</form>
+
+
+<div class="notice">
+
+本サービスは、
+公開情報をもとに出店募集情報を探索・整理する試験サービスです。
+
+応募資格、出店可否、売上等を保証するものではありません。
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<footer class="footer">
+
+<div class="wrap">
+
+© 2026 出店レーダーβ
+｜
+βテスト用プロトタイプ
+
+</div>
+
+</footer>
+
+
 <script>
-const form = document.getElementById('betaForm');
-const success = document.getElementById('success');
-const submitBtn = document.getElementById('submitBtn');
 
-form.addEventListener('submit', async function(e){
-  e.preventDefault();
-  success.style.display='none';
+const form =
+document.getElementById("betaForm");
 
-  if (!FORM_ENDPOINT || FORM_ENDPOINT.includes('PASTE_YOUR_')) {
-    alert('公開設定前です。FORM_ENDPOINT に Google Apps Script のウェブアプリURLを設定してください。');
-    return;
-  }
+const submitBtn =
+document.getElementById("submitBtn");
 
-  submitBtn.disabled = true;
-  submitBtn.textContent = '送信中…';
+const successMessage =
+document.getElementById("successMessage");
 
-  try {
-    const body = new URLSearchParams(new FormData(form));
-    const res = await fetch(FORM_ENDPOINT, { method:'POST', body });
-    const data = await res.json();
-    if (!data.ok) throw new Error(data.error || 'registration_failed');
+const errorMessage =
+document.getElementById("errorMessage");
 
-    success.style.display='block';
-    success.scrollIntoView({behavior:'smooth',block:'center'});
-    form.reset();
-  } catch (err) {
-    console.error(err);
-    alert('送信できませんでした。時間をおいてもう一度お試しください。');
-  } finally {
-    submitBtn.disabled = false;
-    submitBtn.textContent = '無料βモニターに登録する';
-  }
+
+let submitting = false;
+
+
+form.addEventListener(
+"submit",
+async function(event){
+
+event.preventDefault();
+
+
+if(submitting){
+return;
+}
+
+
+successMessage.style.display =
+"none";
+
+errorMessage.style.display =
+"none";
+
+
+if(
+!FORM_ENDPOINT ||
+FORM_ENDPOINT.includes("PASTE_YOUR_")
+){
+
+alert(
+"フォームの送信先が設定されていません。"
+);
+
+return;
+
+}
+
+
+if(!form.reportValidity()){
+return;
+}
+
+
+submitting = true;
+
+submitBtn.disabled = true;
+
+submitBtn.textContent =
+"送信中…";
+
+
+try{
+
+
+const formData =
+new FormData(form);
+
+
+/*
+送信元識別
+*/
+formData.append(
+"source",
+"github_pages"
+);
+
+
+/*
+送信日時
+*/
+formData.append(
+"client_timestamp",
+new Date().toISOString()
+);
+
+
+const body =
+new URLSearchParams(formData);
+
+
+/*
+Google Apps Script は
+GitHub Pagesとは別ドメインのため
+レスポンスJSONを読まず送信のみ行う。
+*/
+await fetch(
+FORM_ENDPOINT,
+{
+method:"POST",
+mode:"no-cors",
+body:body
+}
+);
+
+
+/*
+送信完了
+*/
+successMessage.style.display =
+"block";
+
+
+errorMessage.style.display =
+"none";
+
+
+successMessage.scrollIntoView({
+behavior:"smooth",
+block:"center"
 });
+
+
+form.reset();
+
+
+/*
+短時間で戻るボタン等を押した際の
+再送信事故を減らす
+*/
+sessionStorage.setItem(
+"shuttenRadarSubmitted",
+Date.now().toString()
+);
+
+
+}catch(error){
+
+
+console.error(
+"Form submission error:",
+error
+);
+
+
+errorMessage.style.display =
+"block";
+
+
+errorMessage.scrollIntoView({
+behavior:"smooth",
+block:"center"
+});
+
+
+}finally{
+
+
+submitting = false;
+
+submitBtn.disabled = false;
+
+submitBtn.textContent =
+"無料βモニターに登録する";
+
+
+}
+
+});
+
 </script>
-</body></html>
+
+</body>
+</html>
