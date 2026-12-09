@@ -2,1437 +2,349 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-
-<title>出店レーダーβ | あなたに合った出店先だけをAIが探します</title>
-
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#F6F5EF">
+<title>出店レーダー | あなたに合った出店先だけをAIが探します</title>
+<meta name="description" content="キッチンカーの条件に合う出店募集を探索し、ご案内する出店支援サービス。">
 <style>
-:root{
-  --green:#0d8b4a;
-  --green2:#eaf7ef;
-  --ink:#17212b;
-  --muted:#64707d;
-  --line:#dfe7e3;
-  --accent:#ff6b00;
-  --bg:#f7faf8;
-  --error:#b42318;
-  --errorbg:#fff1f0;
+/* SHUTTEN RADAR — editorial design system */
+:root {
+  --paper: #F6F5EF;
+  --white: #FFFFFF;
+  --ink: #202820;
+  --muted: #62695E;
+  --line: #D5D9CF;
+  --green: #203E32;
+  --green-light: #E5EDE4;
+  --lime: #D8ED9A;
+  --deep: #142D24;
+  --font: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
+  --number: "Helvetica Neue", Arial, sans-serif;
+  --gutter: clamp(20px, 5vw, 64px);
 }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 100px; }
+body { margin: 0; font-family: var(--font); color: var(--ink); background: var(--paper); line-height: 1.85; -webkit-font-smoothing: antialiased; font-feature-settings: "palt"; overflow-wrap: anywhere; }
+h1,h2,h3,p { margin: 0; }
+a { color: var(--green); text-underline-offset: 4px; text-decoration-thickness: 1px; }
+a,button { touch-action: manipulation; }
+a:focus-visible,button:focus-visible { outline: 3px solid #8DAA4C; outline-offset: 4px; }
+::selection { background: var(--lime); color: var(--green); }
+.wrap { max-width: 1320px; margin: 0 auto; padding-inline: var(--gutter); }
+.top { position: sticky; top: 0; z-index: 10; background: rgba(246,245,239,.96); backdrop-filter: blur(16px); border-bottom: 1px solid var(--line); padding: 12px 0; }
+.top .wrap { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.brand { display: inline-flex; align-items: center; gap: 11px; color: var(--green); text-decoration: none; }
+.brand-mark { display: grid; place-items: center; width: 43px; height: 43px; border-radius: 50%; background: var(--green); color: var(--lime); flex-shrink: 0; }
+.brand-mark svg { width: 29px; height: 29px; fill: none; stroke: currentColor; stroke-width: 1.45; stroke-linecap: round; }
+.brand-word { font-size: 17px; font-weight: 800; letter-spacing: -.035em; line-height: 1.12; }
+.brand-word small { display: block; font: 700 9px/1.25 var(--number); letter-spacing: .19em; margin-top: 5px; }
+.top-link { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 9px 19px; border: 1px solid var(--green); border-radius: 100px; font-size: 12px; font-weight: 800; text-decoration: none; white-space: nowrap; transition: background .2s,color .2s; }
+.eyebrow { display: block; color: var(--muted); font: 700 11px/1.45 var(--number); letter-spacing: .19em; margin-bottom: 12px; }
+/* Large radar, composed entirely in CSS. No network assets. */
+.hero,.terms-hero { position: relative; isolation: isolate; overflow: hidden; color: var(--white); background: radial-gradient(ellipse at 90% 8%,#365944 0%,transparent 63%), linear-gradient(135deg,var(--green) 26%,var(--deep) 100%); }
+.hero::before,.terms-hero::before { content: ""; position: absolute; inset: 0; z-index: -2; pointer-events: none; background-image: linear-gradient(0deg,rgba(216,237,154,.065) 1px,transparent 1px),linear-gradient(90deg,rgba(216,237,154,.065) 1px,transparent 1px); background-size: 36px 36px; mask-image: linear-gradient(115deg,transparent,#000 70%); }
+.hero::after,.terms-hero::after { content: ""; position: absolute; z-index: -1; pointer-events: none; width: clamp(440px,76vw,1000px); aspect-ratio: 1; right: -35%; top: -200px; border-radius: 50%; background: radial-gradient(circle at 32% 34%,#D8ED9A 0 2px,transparent 3px),radial-gradient(circle at 65% 22%,#D8ED9A 0 3px,transparent 4px),radial-gradient(circle at 71% 69%,#D8ED9A 0 2px,transparent 3px),radial-gradient(circle at 50% 50%,#D8ED9A 0 4px,transparent 5px),linear-gradient(90deg,transparent calc(50% - .5px),#d8ed9a40 50%,transparent calc(50% + .5px)),linear-gradient(0deg,transparent calc(50% - .5px),#d8ed9a40 50%,transparent calc(50% + .5px)),repeating-radial-gradient(circle,transparent 0 11.8%,#d8ed9a45 12%,transparent 12.3% 16%),conic-gradient(from 0deg,#d8ed9a00 0deg,#d8ed9a37 58deg,#d8ed9a91 59deg,transparent 59.5deg); border: 1px solid #d8ed9a40; opacity: .52; }
+.hero .eyebrow,.terms-hero .eyebrow { color: var(--lime); }
+.footer { background: var(--deep); color: #D6E0D5; padding: 32px 0 calc(38px + env(safe-area-inset-bottom,0px)); font-size: 12px; border-top: 1px solid #ffffff25; }
+.footer .wrap { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 20px; }
+.footer nav { display: flex; flex-wrap: wrap; gap: 16px 24px; }
+.footer a { color: #D6E0D5; }
+@media (hover:hover) { .top-link:hover { background: var(--green); color: var(--lime); } .footer a:hover { color: var(--lime); } }
+@media (min-width:901px) { .top { padding: 16px 0; } .hero::after,.terms-hero::after { right: -9%; top: -28%; opacity: .65; } }
+@media (prefers-reduced-motion:reduce) { html { scroll-behavior: auto; } *,*::before,*::after { transition: none !important; animation: none !important; } }
 
-*{
-  box-sizing:border-box;
+/* 01 — Hero / product preview */
+.grid,.two,.features,.steps,.formgrid { display: grid; grid-template-columns: minmax(0,1fr); }
+.hero { padding: clamp(54px,9vw,112px) 0 clamp(46px,8vw,100px); }
+.grid { align-items: center; gap: 48px; }
+.grid > * { min-width: 0; }
+.badge { display: inline-flex; align-items: center; gap: 8px; margin-top: 5px; padding: 6px 11px; font-size: 12px; font-weight: 700; color: var(--lime); border: 1px solid #d8ed9a75; border-radius: 100px; background: #142d2455; }
+.badge::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--lime); box-shadow: 0 0 0 4px #d8ed9a1c; }
+h1 { font-size: clamp(34px,8.6vw,66px); font-weight: 800; letter-spacing: -.06em; line-height: 1.24; margin: 26px 0 24px; line-break: strict; overflow-wrap: normal; text-wrap: balance; max-width: 8.4em; }
+.hero h1::after { content: ""; display: block; height: 3px; width: 54px; background: var(--lime); margin-top: 27px; }
+.lead { color: #E1E9DF; font-size: clamp(14px,1.5vw,17px); line-height: 2; max-width: 36em; }
+.cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+.btn { display: inline-flex; justify-content: space-between; align-items: center; gap: 24px; min-height: 56px; padding: 14px 20px; border-radius: 4px; font-size: 14px; font-weight: 800; text-decoration: none; transition: transform .2s,background .2s,box-shadow .2s; }
+.btn span { font-size: 19px; font-weight: 400; line-height: 1; transition: transform .2s; }
+.btn-primary { background: var(--lime); color: var(--green); }
+.btn-secondary { border: 1px solid #b4c8b777; color: var(--white); background: #142d2444; }
+.phone { width: 100%; max-width: 405px; margin: auto; background: #173126; padding: 7px; border: 1px solid #cbdac368; border-radius: 24px; box-shadow: 0 26px 64px #0d201d80,0 0 0 7px #d8ed9a0b; }
+.screen { background: var(--paper); color: var(--ink); border-radius: 17px; padding: 20px; }
+.screen-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; border-bottom: 1px solid var(--green); padding: 3px 0 13px; margin-bottom: 15px; }
+.screen-head b { font-size: 18px; font-weight: 800; letter-spacing: -.045em; color: var(--green); }
+.mini { font-size: 12px; color: var(--muted); line-height: 1.75; }
+.card { position: relative; background: #fff; border: 1px solid var(--line); border-radius: 5px; padding: 14px 15px; margin: 10px 0; transition: box-shadow .2s,transform .2s; }
+.screen-head + .card { background: var(--lime); border-color: var(--lime); padding: 18px 15px; }
+.score { display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: .025em; padding: 3px 7px; border: 1px solid #ccd7c4; border-radius: 3px; color: var(--green); background: var(--green-light); }
+.screen-head + .card .score { background: var(--green); color: var(--lime); border-color: var(--green); }
+.card h3 { font-size: 19px; font-weight: 800; letter-spacing: -.045em; line-height: 1.45; margin: 9px 0 5px; }
+.screen-head + .card h3 { font-size: 23px; color: var(--green); }
+.screen-head + .card .mini { color: #354D34; }
+.sample-note { border-top: 1px dashed #b5c2b0; padding: 13px 2px 2px; margin-top: 15px; color: var(--green); font-size: 13px; }
+.sample-note p { margin-top: 4px; }
+/* 02 — Editorial sections / ruled layouts */
+.section { padding: clamp(56px,8vw,104px) 0; }
+.section.alt { background: #EBEEE5; border-block: 1px solid var(--line); }
+.section h2 { font-size: clamp(27px,5vw,44px); font-weight: 800; line-height: 1.36; letter-spacing: -.045em; color: var(--green); margin-bottom: 14px; }
+.section-heading { padding-bottom: 17px; margin-bottom: 16px; border-bottom: 1px solid var(--green); }
+.section-heading h2 { margin-bottom: 0; }
+.sub { max-width: 44em; color: var(--muted); font-size: 15px; margin-bottom: 30px; }
+.features { gap: 0; border-bottom: 1px solid var(--line); }
+.feature { min-width: 0; padding: 23px 3px 26px; border-top: 1px solid var(--line); transition: background .2s; }
+.feature .index { font: 700 11px/1.5 var(--number); letter-spacing: .13em; color: var(--green); margin-bottom: 15px; }
+.feature b { display: block; font-size: 21px; font-weight: 800; letter-spacing: -.04em; margin-bottom: 8px; }
+.feature span { font-size: 14px; color: var(--muted); line-height: 1.9; }
+.steps { gap: 0; border-bottom: 1px solid #c4ccbf; }
+.step { min-width: 0; display: grid; grid-template-columns: 46px 1fr; align-items: center; gap: 2px 14px; padding: 17px 2px; border-top: 1px solid #c4ccbf; }
+.num { grid-row: span 2; font: 400 32px/1 var(--number); letter-spacing: -.06em; color: var(--green); border-left: 3px solid #93AA63; padding-left: 11px; }
+.step b { font-size: 16px; }
+.step .mini { grid-column: 2; }
+/* 03 — Pricing spread */
+#pricing .two { gap: 20px; }
+.panel { min-width: 0; }
+#pricing .panel:first-child { display: grid; grid-template-columns: minmax(0,1fr); gap: 12px; }
+#pricing .panel:first-child > .eyebrow { margin: 0; }
+#pricing .panel:first-child > h2 { margin: 0 0 12px; padding-bottom: 17px; border-bottom: 1px solid var(--green); }
+.plan { position: relative; min-width: 0; padding: clamp(22px,4vw,38px); background: #FDFCF8; border: 1px solid #aebbaa; border-radius: 4px; transition: box-shadow .2s,transform .2s; }
+.plan:nth-of-type(1) { background: var(--green); color: var(--white); border-color: var(--green); }
+.plan b { display: block; font-size: 15px; letter-spacing: .04em; color: var(--green); margin-bottom: 20px; }
+.plan:nth-of-type(1) b { color: var(--lime); }
+.price { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 5px; font: 500 clamp(54px,12vw,82px)/1 var(--number); letter-spacing: -.07em; font-variant-numeric: lining-nums tabular-nums; color: var(--green); }
+.price small { font: 700 14px/1.5 var(--font); letter-spacing: 0; }
+.plan:nth-of-type(1) .price { color: var(--lime); }
+.plan p { color: var(--muted); font-size: 14px; margin-top: 23px; padding-top: 16px; border-top: 1px solid var(--line); }
+.plan:nth-of-type(1) p { color: #E2EADD; border-color: #ffffff32; }
+.transition { background: var(--lime); color: var(--green); border-left: 3px solid var(--green); padding: 16px 18px; font-size: 14px; font-weight: 700; line-height: 1.85; }
+.privacy { font-size: 13px; color: var(--muted); margin: 2px 0 0; }
+.benefits { padding: 22px 0 0; border-top: 1px solid var(--green); }
+.benefits h2 { font-size: 23px; }
+.benefits p { margin: 0; padding: 13px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+/* 04 — Operator information */
+#about { padding-top: 0; }
+.about { border-block: 1px solid var(--green); padding: 30px 0; }
+.about p { font-size: 15px; line-height: 1.95; padding: 15px 0; border-top: 1px solid var(--line); }
+.about p b { color: var(--green); }
+.about p:nth-of-type(5) { background: var(--green-light); border: 0; padding: 20px; margin: 10px 0; }
+/* 05 — Registration, untouched controls */
+.formbox { background: #FCFCF8; border: 1px solid #c8d1c4; padding: clamp(18px,4vw,40px); border-radius: 5px; box-shadow: 0 14px 34px #203e3208; }
+.formgrid { gap: 21px; }
+.field { display: flex; flex-direction: column; gap: 7px; min-width: 0; }
+.field.full { grid-column: 1/-1; }
+label { font-size: 14px; font-weight: 700; color: var(--green); }
+input,select,textarea { font: inherit; font-size: 16px; color: var(--ink); width: 100%; min-width: 0; min-height: 52px; padding: 12px; background: #fff; border: 1px solid #bcc6ba; border-radius: 4px; transition: border-color .2s,box-shadow .2s; }
+input:focus,select:focus,textarea:focus { outline: none; border-color: var(--green); box-shadow: 0 0 0 3px #203e3220; }
+input::placeholder,textarea::placeholder { color: #747C71; }
+textarea { min-height: 120px; resize: vertical; }
+.checkrow { display: flex; align-items: flex-start; gap: 12px; font-size: 13px; font-weight: 500; color: var(--ink); line-height: 1.85; padding-block: 12px; border-top: 1px solid var(--line); }
+.checkrow input { width: auto; min-height: 0; flex-shrink: 0; accent-color: var(--green); }
+.submit { width: 100%; min-height: 60px; padding: 15px; font: inherit; font-weight: 800; border: 0; background: var(--green); color: var(--lime); border-radius: 4px; cursor: pointer; transition: background .2s,transform .2s,box-shadow .2s; }
+.submit:disabled { opacity: .55; cursor: not-allowed; }
+.notice,.message { margin-top: 18px; padding: 16px; border-radius: 4px; font-size: 14px; }
+.notice { background: #F2EFE5; color: #62502D; border-left: 3px solid #A48C58; }
+.message { display: none; font-weight: 700; }
+.success { background: var(--green-light); border: 1px solid #b9cbb3; color: var(--green); }
+.error { background: #FFF1F0; border: 1px solid #F1B8B3; color: #B42318; }
+@media (hover:hover) {
+  .btn:hover,.submit:not(:disabled):hover { transform: translateY(-2px); box-shadow: 0 8px 22px #10261d33; }
+  .btn-primary:hover { background: #E7F5B9; }
+  .btn-secondary:hover { background: #ffffff15; }
+  .btn:hover span { transform: translateX(3px); }
+  .card:hover,.plan:hover { transform: translateY(-2px); box-shadow: 0 8px 22px #203e3218; }
+  .feature:hover { background: #e5ede465; }
+  .submit:not(:disabled):hover { background: #315447; }
 }
-
-html{
-  scroll-behavior:smooth;
+@media (max-width:620px) { .cta .btn { width: 100%; } .hero::after { right: -44%; top: -130px; } }
+@media (min-width:621px) {
+  .features,.formgrid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .feature { padding-inline: 18px; }
+  .feature:nth-child(even) { border-left: 1px solid var(--line); }
+  .formgrid { gap: 24px; }
+  #pricing .panel:first-child { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; }
+  #pricing .panel:first-child > :not(.plan) { grid-column: 1/-1; }
+  .price { font-size: clamp(48px,7.5vw,82px); }
+  .benefits { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 0 24px; }
+  .benefits h2 { grid-column: 1/-1; }
+  .about p { padding-inline: 8px; }
 }
-
-body{
-  margin:0;
-  font-family:
-    -apple-system,
-    BlinkMacSystemFont,
-    "Segoe UI",
-    "Hiragino Kaku Gothic ProN",
-    "Yu Gothic",
-    Meiryo,
-    sans-serif;
-  color:var(--ink);
-  background:#fff;
-  line-height:1.6;
+@media (min-width:901px) {
+  .grid { grid-template-columns: minmax(0,1.25fr) minmax(0,.75fr); gap: clamp(30px,5vw,75px); }
+  h1 { font-size: clamp(43px,4.65vw,66px); }
+  .features { grid-template-columns: repeat(4,minmax(0,1fr)); }
+  .feature { padding: 30px 21px 34px; }
+  .feature + .feature { border-left: 1px solid var(--line); }
+  .steps { grid-template-columns: repeat(5,minmax(0,1fr)); }
+  .step { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding: 22px 14px; }
+  .step + .step { border-left: 1px solid #c4ccbf; }
+  .num { font-size: 40px; margin-bottom: 12px; }
+  #pricing .two { grid-template-columns: minmax(0,2.2fr) minmax(0,1fr); gap: 38px; align-items: end; }
+  .benefits { display: block; padding-top: 26px; align-self: center; }
+  .price { font-size: clamp(43px,4.8vw,78px); }
+  .about { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,2.1fr); column-gap: 36px; align-items: start; }
+  .about > .eyebrow { grid-column: 1; grid-row: 1; }
+  .about > h2 { grid-column: 1; grid-row: 2 / span 6; }
+  .about > p { grid-column: 2; }
+  .formbox { max-width: 1000px; margin-inline: auto; }
+  #entry .section-heading,#entry .sub { max-width: 1000px; margin-inline: auto; }
 }
-
-.wrap{
-  max-width:1100px;
-  margin:auto;
-  padding:0 20px;
-}
-
-/* HEADER */
-
-.top{
-  padding:22px 0;
-  border-bottom:1px solid var(--line);
-  position:sticky;
-  top:0;
-  background:rgba(255,255,255,.96);
-  backdrop-filter:blur(8px);
-  z-index:10;
-}
-
-.brand{
-  display:flex;
-  align-items:center;
-  gap:10px;
-  font-weight:800;
-  font-size:20px;
-}
-
-.dot{
-  width:28px;
-  height:28px;
-  border-radius:50%;
-  background:var(--green);
-  display:grid;
-  place-items:center;
-  color:#fff;
-}
-
-/* HERO */
-
-.hero{
-  padding:68px 0 42px;
-  background:linear-gradient(180deg,#fff 0%,#f6fbf8 100%);
-}
-
-.grid{
-  display:grid;
-  grid-template-columns:1.1fr .9fr;
-  gap:36px;
-  align-items:center;
-}
-
-.badge{
-  display:inline-block;
-  background:var(--green2);
-  color:var(--green);
-  font-weight:700;
-  padding:6px 12px;
-  border-radius:999px;
-  font-size:14px;
-}
-
-h1{
-  font-size:46px;
-  line-height:1.18;
-  margin:18px 0 16px;
-  letter-spacing:-.02em;
-}
-
-.lead{
-  font-size:19px;
-  color:var(--muted);
-  max-width:680px;
-}
-
-.cta{
-  display:flex;
-  gap:12px;
-  flex-wrap:wrap;
-  margin-top:26px;
-}
-
-.btn{
-  display:inline-block;
-  text-decoration:none;
-  border-radius:10px;
-  padding:14px 20px;
-  font-weight:800;
-}
-
-.btn-primary{
-  background:var(--accent);
-  color:#fff;
-}
-
-.btn-secondary{
-  border:1px solid var(--line);
-  color:var(--ink);
-  background:#fff;
-}
-
-/* PHONE SAMPLE */
-
-.phone{
-  background:#111;
-  border-radius:34px;
-  padding:10px;
-  box-shadow:0 18px 45px rgba(0,0,0,.18);
-  max-width:370px;
-  margin:auto;
-}
-
-.screen{
-  background:#fff;
-  border-radius:26px;
-  padding:20px;
-  min-height:560px;
-}
-
-.mini{
-  font-size:12px;
-  color:var(--muted);
-}
-
-.card{
-  border:1px solid var(--line);
-  border-radius:14px;
-  padding:16px;
-  margin:12px 0;
-}
-
-.score{
-  display:inline-block;
-  background:#fff0e7;
-  color:#e45d00;
-  border-radius:999px;
-  padding:4px 8px;
-  font-size:12px;
-  font-weight:800;
-}
-
-/* SECTIONS */
-
-.section{
-  padding:60px 0;
-}
-
-.section h2{
-  font-size:32px;
-  margin:0 0 12px;
-}
-
-.sub{
-  color:var(--muted);
-  margin-bottom:28px;
-}
-
-.features{
-  display:grid;
-  grid-template-columns:repeat(4,1fr);
-  gap:16px;
-}
-
-.feature{
-  border:1px solid var(--line);
-  border-radius:14px;
-  padding:18px;
-  background:#fff;
-}
-
-.feature b{
-  display:block;
-  margin-bottom:6px;
-}
-
-.two{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:28px;
-}
-
-.panel{
-  background:var(--bg);
-  border:1px solid var(--line);
-  border-radius:16px;
-  padding:24px;
-}
-
-.steps{
-  display:grid;
-  grid-template-columns:repeat(5,1fr);
-  gap:12px;
-}
-
-.step{
-  background:#fff;
-  border:1px solid var(--line);
-  border-radius:12px;
-  padding:14px;
-  text-align:center;
-}
-
-.num{
-  width:30px;
-  height:30px;
-  border-radius:50%;
-  display:grid;
-  place-items:center;
-  background:var(--green);
-  color:#fff;
-  font-weight:800;
-  margin:0 auto 8px;
-}
-
-/* FORM */
-
-.formbox{
-  background:#fff;
-  border:1px solid var(--line);
-  border-radius:18px;
-  padding:26px;
-}
-
-.formgrid{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:16px;
-}
-
-.field{
-  display:flex;
-  flex-direction:column;
-  gap:6px;
-}
-
-.field.full{
-  grid-column:1/-1;
-}
-
-label{
-  font-weight:700;
-  font-size:14px;
-}
-
-input,
-select,
-textarea{
-  font:inherit;
-  border:1px solid #cfd8d3;
-  border-radius:9px;
-  padding:12px;
-  background:#fff;
-}
-
-input:focus,
-select:focus,
-textarea:focus{
-  outline:none;
-  border-color:var(--green);
-  box-shadow:0 0 0 3px rgba(13,139,74,.12);
-}
-
-textarea{
-  min-height:100px;
-  resize:vertical;
-}
-
-.checkrow{
-  display:flex;
-  gap:8px;
-  align-items:flex-start;
-  font-size:14px;
-  color:var(--muted);
-}
-
-.submit{
-  width:100%;
-  border:0;
-  border-radius:10px;
-  padding:15px;
-  background:var(--green);
-  color:#fff;
-  font-weight:800;
-  font-size:16px;
-  cursor:pointer;
-  transition:.15s;
-}
-
-.submit:hover{
-  opacity:.92;
-}
-
-.submit:disabled{
-  cursor:not-allowed;
-  opacity:.55;
-}
-
-.notice{
-  margin-top:18px;
-  padding:16px;
-  border-radius:12px;
-  background:#fff7e8;
-  border:1px solid #f3d9a9;
-  color:#624a1f;
-  font-size:14px;
-}
-
-.privacy{
-  font-size:13px;
-  color:var(--muted);
-}
-
-.message{
-  display:none;
-  margin-top:16px;
-  padding:16px;
-  border-radius:10px;
-  font-weight:700;
-}
-
-.success{
-  background:var(--green2);
-  border:1px solid #bfe2cc;
-  color:#0b6d3b;
-}
-
-.error{
-  background:var(--errorbg);
-  border:1px solid #f1b8b3;
-  color:var(--error);
-}
-
-.footer{
-  padding:34px 0 60px;
-  color:var(--muted);
-  font-size:13px;
-  border-top:1px solid var(--line);
-}
-
-/* MOBILE */
-
-@media(max-width:900px){
-
-  .grid,
-  .two{
-    grid-template-columns:1fr;
-  }
-
-  .features{
-    grid-template-columns:1fr 1fr;
-  }
-
-  .steps{
-    grid-template-columns:1fr;
-  }
-
-  .hero{
-    padding-top:40px;
-  }
-
-  h1{
-    font-size:36px;
-  }
-
-  .phone{
-    max-width:100%;
-  }
-}
-
-@media(max-width:620px){
-
-  .features,
-  .formgrid{
-    grid-template-columns:1fr;
-  }
-
-  .field.full{
-    grid-column:auto;
-  }
-
-  h1{
-    font-size:32px;
-  }
-
-  .section{
-    padding:42px 0;
-  }
-
-  .section h2{
-    font-size:27px;
-  }
-
-  .wrap{
-    padding:0 16px;
-  }
-}
+@media (max-width:360px) { .brand-word { font-size: 15px; } .top-link { padding-inline: 14px; } .screen { padding: 15px; } h1 { font-size: 32px; } }
 </style>
-
 <script>
 const FORM_ENDPOINT =
 "https://script.google.com/macros/s/AKfycbyMC2Kp_r9x07UyIRbR2_jF9kCkbOi2nbxyXuEr3WmUjnP5d3oQI9VKH5qcOT-SpeW-/exec";
 </script>
-
 </head>
-
 <body>
-
-<header class="top">
-<div class="wrap">
-<div class="brand">
-<span class="dot">◎</span>
-出店レーダーβ
-</div>
-</div>
-</header>
-
-
-<section class="hero">
-
-<div class="wrap grid">
-
-<div>
-
-<span class="badge">
-βモニター募集中
-</span>
-
-<h1>
-あなたに合った<br>
-出店先だけを、AIが探します。
-</h1>
-
-<p class="lead">
-自治体・地域イベント・商工会・募集サイトなど複数の公開情報を横断し、
-あなたのキッチンカーに合いそうな出店募集を探してお届けします。
-</p>
-
-<div class="cta">
-
-<a class="btn btn-primary" href="#entry">
-無料βモニターに申し込む
+<header class="top"><div class="wrap">
+<a class="brand" href="./index.html">
+  <span class="brand-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5.4"/><circle cx="12" cy="12" r="1.3" fill="currentColor" stroke="none"/><path d="M12 12 19 5"/><circle cx="17" cy="16" r="1.5" fill="currentColor" stroke="none"/></svg></span>
+  <span class="brand-word">出店レーダー<small>SHUTTEN RADAR</small></span>
 </a>
-
-<a class="btn btn-secondary" href="#how">
-使い方を見る
-</a>
-
-</div>
-
-</div>
-
-
-<div class="phone">
-
-<div class="screen">
-
-<div style="display:flex;justify-content:space-between;align-items:center">
-<b>出店レーダーβ</b>
-<span class="mini">表示イメージ</span>
-</div>
-
-<div class="card">
-
-<span class="score">
-マッチ度 94%
-</span>
-
-<h3>
-あなた向け出店募集
-</h3>
-
-<div class="mini">
-イベント開催日・募集締切・出店料などを整理
-</div>
-
-</div>
-
-
-<div class="card">
-
-<span class="score">
-マッチ度 82%
-</span>
-
-<h3>
-地域イベント・マルシェ
-</h3>
-
-<div class="mini">
-営業エリア・商品ジャンルとの適合度をチェック
-</div>
-
-</div>
-
-
-<div class="card">
-
-<span class="score">
-マッチ度 71%
-</span>
-
-<h3>
-定期キッチンカー出店
-</h3>
-
-<div class="mini">
-応募条件・必要許可などを整理
-</div>
-
-</div>
-
-
-<div class="panel" style="margin-top:18px">
-
-<b>
-AIおすすめ理由
-</b>
-
-<p class="mini" style="font-size:13px">
-営業エリア・販売商品・希望条件などをもとに、
-おすすめ理由を簡潔に整理します。
-</p>
-
-</div>
-
-</div>
-
-</div>
-
-</div>
-
-</section>
-
-
-<section class="section">
-
-<div class="wrap">
-
-<h2>
-β版でできること
-</h2>
-
-<p class="sub">
-「募集を探す時間」と「条件を読む手間」を減らします。
-</p>
-
-
-<div class="features">
-
-<div class="feature">
-<b>情報を横断検索</b>
-<span>
-自治体・地域団体・イベント等の公開情報を探索。
-</span>
-</div>
-
-<div class="feature">
-<b>条件をチェック</b>
-<span>
-営業エリアや販売商品などとの適合度を整理。
-</span>
-</div>
-
-<div class="feature">
-<b>あなた向けに最適化</b>
-<span>
-希望条件に合う案件を優先してピックアップ。
-</span>
-</div>
-
-<div class="feature">
-<b>締切を見逃しにくく</b>
-<span>
-新着案件や期限の近い案件を整理します。
-</span>
-</div>
-
-</div>
-
-</div>
-
-</section>
-
-
-<section
-id="how"
-class="section"
-style="background:var(--bg)"
->
-
-<div class="wrap">
-
-<h2>
-ご利用の流れ
-</h2>
-
-<p class="sub">
-β期間中は無料です。
-</p>
-
-
-<div class="steps">
-
-<div class="step">
-<div class="num">1</div>
-<b>登録</b>
-<div class="mini">
-基本情報を入力
-</div>
-</div>
-
-<div class="step">
-<div class="num">2</div>
-<b>条件設定</b>
-<div class="mini">
-営業エリア・希望条件
-</div>
-</div>
-
-<div class="step">
-<div class="num">3</div>
-<b>案件探索</b>
-<div class="mini">
-公開情報を横断
-</div>
-</div>
-
-<div class="step">
-<div class="num">4</div>
-<b>案件をお届け</b>
-<div class="mini">
-あなた向けに整理
-</div>
-</div>
-
-<div class="step">
-<div class="num">5</div>
-<b>応募・出店へ</b>
-<div class="mini">
-最終判断は公式要項で
-</div>
-</div>
-
-</div>
-
-</div>
-
-</section>
-
-
-<section class="section">
-
-<div class="wrap two">
-
-<div class="panel">
-
-<h2 style="font-size:26px">
-βモニター募集概要
-</h2>
-
-<p>
-<b>対象</b>：
-東京都および近郊で活動するキッチンカー事業者
-</p>
-
-<p>
-<b>募集数</b>：
-5〜10店舗程度
-</p>
-
-<p>
-<b>料金</b>：
-無料
-</p>
-
-<p>
-<b>期間</b>：
-2〜4週間程度
-</p>
-
-<p class="privacy">
-β版のため、
-すべての出店募集の網羅や応募可否、
-売上等を保証するものではありません。
-最終的な条件は必ず主催者の公式情報をご確認ください。
-</p>
-
-</div>
-
-
-<div class="panel">
-
-<h2 style="font-size:26px">
-登録すると
-</h2>
-
-<p>
-✓ あなたの条件に合う募集を定期的にピックアップ
-</p>
-
-<p>
-✓ 出店料・締切・開催日などを整理
-</p>
-
-<p>
-✓ 「なぜおすすめか」を簡潔に説明
-</p>
-
-<p>
-✓ β期間中は無料
-</p>
-
-</div>
-
-</div>
-
-</section>
-
-
-<section class="section" id="about">
-
-<div class="wrap">
-
-<div class="panel">
-
-<h2 style="font-size:26px">
-運営者について
-</h2>
-
-<p>
-<b>サービス名</b>：
-出店レーダー（β版）
-</p>
-
-<p>
-<b>運営</b>：
-藤浪（個人事業として運営しています）
-</p>
-
-<p>
-<b>事業内容</b>：
-キッチンカー事業者向けに、公開されている出店募集を横断して探し、
-各店舗の条件（営業エリア・車両サイズ・出店料の上限など）と照らして
-ご案内するサービスです。募集条件の確認や、申込締切の管理も行います。
-</p>
-
-<p>
-<b>行わないこと</b>：
-応募や契約の代行はしません。申込は各店舗から主催者へ直接行っていただきます。
-出店の可否や売上を保証するものでもありません。
-</p>
-
-<p>
-<b>現在の状況</b>（2026年11月時点）：
-無料β版として運用中です。登録店舗は17店舗、出店決定は1件。
-まだ小さなサービスですが、一店舗ごとに条件を確認してご案内しています。
-</p>
-
-<p>
-<b>連絡先</b>：
-メール 7324namix@gmail.com
-／ Instagram @shutten_radar
-／ LINE公式アカウント（プロフィールのリンクから）
-</p>
-
-</div>
-
-</div>
-
-</section>
-
-
-<section
-id="entry"
-class="section"
-style="background:var(--bg)"
->
-
-<div class="wrap">
-
-<h2>
-無料βモニター登録
-</h2>
-
-<p class="sub">
-所要時間は約3分です。
-</p>
-
-
-<div class="formbox">
-
-<form id="betaForm">
-
-
-<div class="formgrid">
-
-
-<div class="field">
-
-<label>
-店舗名・屋号 *
-</label>
-
-<input
-name="shop"
-required
-maxlength="100"
->
-
-</div>
-
-
-<div class="field">
-
-<label>
-ご担当者名 *
-</label>
-
-<input
-name="name"
-required
-maxlength="100"
->
-
-</div>
-
-
-<div class="field">
-
-<label>
-メールアドレス *
-</label>
-
-<input
-name="email"
-type="email"
-required
-maxlength="200"
->
-
-</div>
-
-
-<div class="field">
-
-<label>
-Instagramアカウント
-</label>
-
-<input
-name="instagram"
-placeholder="@example"
-maxlength="100"
->
-
-</div>
-
-
-<div class="field">
-
-<label>
-主な拠点 *
-</label>
-
-<input
-name="base"
-placeholder="例：東京都世田谷区"
-required
-maxlength="100"
->
-
-</div>
-
-
-<div class="field">
-
-<label>
-営業可能エリア *
-</label>
-
-<input
-name="area"
-placeholder="例：東京23区、多摩地域、神奈川県"
-required
-maxlength="300"
->
-
-</div>
-
-
-<div class="field">
-
-<label>
-主な販売商品 *
-</label>
-
-<input
-name="product"
-placeholder="例：クレープ、コーヒー"
-required
-maxlength="300"
->
-
-</div>
-
-
-<div class="field">
-
-<label>
-営業許可を取得している地域 *
-</label>
-
-<input
-name="license"
-placeholder="例：東京都、神奈川県"
-required
-maxlength="300"
->
-
-</div>
-
-
-<div class="field">
-
-<label>
-出店可能な曜日 *
-</label>
-
-<select
-name="days"
-required
->
-
-<option value="">
-選択してください
-</option>
-
-<option>
-平日中心
-</option>
-
-<option>
-土日祝中心
-</option>
-
-<option>
-曜日問わず
-</option>
-
-<option>
-その他
-</option>
-
-</select>
-
-</div>
-
-
-<div class="field">
-
-<label>
-希望する出店タイプ *
-</label>
-
-<select
-name="type"
-required
->
-
-<option value="">
-選択してください
-</option>
-
-<option>
-イベント・祭り
-</option>
-
-<option>
-マルシェ
-</option>
-
-<option>
-商業施設
-</option>
-
-<option>
-オフィスランチ
-</option>
-
-<option>
-公園・公共施設
-</option>
-
-<option>
-学校・スポーツイベント
-</option>
-
-<option>
-常設・定期出店
-</option>
-
-<option>
-特にこだわらない
-</option>
-
-</select>
-
-</div>
-
-
-<div class="field">
-
-<label>
-出店料の希望上限 *
-</label>
-
-<select
-name="fee"
-required
->
-
-<option value="">
-選択してください
-</option>
-
-<option>
-無料のみ
-</option>
-
-<option>
-〜3,000円
-</option>
-
-<option>
-〜5,000円
-</option>
-
-<option>
-〜10,000円
-</option>
-
-<option>
-〜20,000円
-</option>
-
-<option>
-条件次第
-</option>
-
-<option>
-特に上限なし
-</option>
-
-</select>
-
-</div>
-
-
-<div class="field">
-
-<label>
-遠征可能範囲
-</label>
-
-<select
-name="distance"
->
-
-<option>
-未設定
-</option>
-
-<option>
-拠点から30分程度
-</option>
-
-<option>
-拠点から1時間程度
-</option>
-
-<option>
-拠点から2時間程度
-</option>
-
-<option>
-距離はあまり気にしない
-</option>
-
-</select>
-
-</div>
-
-
-<div class="field">
-
-<label>
-PL保険
-</label>
-
-<select name="pl">
-
-<option>
-未回答
-</option>
-
-<option>
-加入済み
-</option>
-
-<option>
-未加入
-</option>
-
-</select>
-
-</div>
-
-
-<div class="field">
-
-<label>
-火器使用
-</label>
-
-<select name="fire">
-
-<option>
-未回答
-</option>
-
-<option>
-あり
-</option>
-
-<option>
-なし
-</option>
-
-</select>
-
-</div>
-
-
-<div class="field">
-
-<label>
-発電機
-</label>
-
-<select name="generator">
-
-<option>
-未回答
-</option>
-
-<option>
-あり
-</option>
-
-<option>
-なし
-</option>
-
-</select>
-
-</div>
-
-
-<div class="field">
-
-<label>
-車両のおおよそのサイズ
-</label>
-
-<input
-name="size"
-placeholder="例：軽バン、1.5t車など"
-maxlength="100"
->
-
-</div>
-
-
-<div class="field full">
-
-<label>
-特に探している出店先・ご希望
-</label>
-
-<textarea
-name="wish"
-placeholder="例：多摩地域の土日イベントを探している、出店料1万円以下希望など"
-maxlength="1000"
-></textarea>
-
-</div>
-
-
-<div class="field full">
-
-<label class="checkrow">
-
-<input
-type="checkbox"
-name="consent"
-value="yes"
-required
-style="width:auto;margin-top:4px"
->
-
-<span>
-登録情報を、
-β版の案件マッチング・ご連絡・サービス改善の目的で利用することに同意します。
-
-<a
-href="./privacy.html"
-target="_blank"
-rel="noopener"
->
-プライバシーポリシー
-</a>
-
-</span>
-
-</label>
-
-</div>
-
-
-<!-- BOT対策 -->
-<div
-style="position:absolute;left:-9999px"
-aria-hidden="true"
->
-
-<label>
-Website
-
-<input
-name="company_website"
-tabindex="-1"
-autocomplete="off"
->
-
-</label>
-
-</div>
-
-
-<div class="field full">
-
-<button
-class="submit"
-id="submitBtn"
-type="submit"
->
-
-無料βモニターに登録する
-
-</button>
-
-
-<div
-id="successMessage"
-class="message success"
->
-
-登録を受け付けました。<br>
-ご登録ありがとうございます。<br>
-条件に合いそうな出店募集を確認し、順次ご案内いたします。
-
-</div>
-
-
-<div
-id="errorMessage"
-class="message error"
->
-
-通信エラーが発生しました。<br>
-通信環境をご確認のうえ、
-時間をおいてもう一度お試しください。
-
-</div>
-
-</div>
-
-
-</div>
-
+  <a class="top-link" href="#entry">ご登録</a>
+</div></header>
+<main>
+<section class="hero"><div class="wrap grid">
+  <div>
+    <span class="eyebrow">KITCHEN CAR / MATCHING SERVICE</span>
+    <span class="badge">2027年1月1日 正式版スタート</span>
+    <h1>あなたに合った<br>出店先だけを、AIが探します。</h1>
+    <p class="lead">自治体・地域イベント・商工会・募集サイトなど複数の公開情報を横断し、あなたのキッチンカーに合いそうな出店募集を探してお届けします。</p>
+    <div class="cta">
+      <a class="btn btn-primary" href="#entry">登録する <span aria-hidden="true">→</span></a>
+      <a class="btn btn-secondary" href="#how">使い方を見る <span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+  <div class="phone"><div class="screen">
+    <div class="screen-head"><b>出店レーダー</b><span class="mini">表示イメージ</span></div>
+    <div class="card"><span class="score">マッチ度 94%</span><h3>あなた向け出店募集</h3><p class="mini">イベント開催日・募集締切・出店料などを整理</p></div>
+    <div class="card"><span class="score">マッチ度 82%</span><h3>地域イベント・マルシェ</h3><p class="mini">営業エリア・商品ジャンルとの適合度をチェック</p></div>
+    <div class="card"><span class="score">マッチ度 71%</span><h3>定期キッチンカー出店</h3><p class="mini">応募条件・必要許可などを整理</p></div>
+    <div class="sample-note"><b>AIおすすめ理由</b><p class="mini">営業エリア・販売商品・希望条件などをもとに、おすすめ理由を簡潔に整理します。</p></div>
+  </div></div>
+</div></section>
+<section class="section"><div class="wrap">
+  <div class="section-heading"><span class="eyebrow">01 / FEATURES</span><h2>出店レーダーでできること</h2></div>
+  <p class="sub">「募集を探す時間」と「条件を読む手間」を減らします。</p>
+  <div class="features">
+    <div class="feature"><div class="index">01 / SEARCH</div><b>情報を横断検索</b><span>自治体・地域団体・イベント等の公開情報を探索。</span></div>
+    <div class="feature"><div class="index">02 / CHECK</div><b>条件をチェック</b><span>営業エリアや販売商品などとの適合度を整理。</span></div>
+    <div class="feature"><div class="index">03 / MATCH</div><b>あなた向けに最適化</b><span>希望条件に合う案件を優先してピックアップ。</span></div>
+    <div class="feature"><div class="index">04 / DEADLINE</div><b>締切を見逃しにくく</b><span>新着案件や期限の近い案件を整理します。</span></div>
+  </div>
+</div></section>
+<section id="how" class="section alt"><div class="wrap">
+  <div class="section-heading"><span class="eyebrow">02 / HOW IT WORKS</span><h2>ご利用の流れ</h2></div>
+  <p class="sub">登録した条件をもとに、あなたに合う出店募集をご案内します。</p>
+  <div class="steps">
+    <div class="step"><div class="num">1</div><b>登録</b><div class="mini">基本情報を入力</div></div>
+    <div class="step"><div class="num">2</div><b>条件設定</b><div class="mini">営業エリア・希望条件</div></div>
+    <div class="step"><div class="num">3</div><b>案件探索</b><div class="mini">公開情報を横断</div></div>
+    <div class="step"><div class="num">4</div><b>案件をお届け</b><div class="mini">あなた向けに整理</div></div>
+    <div class="step"><div class="num">5</div><b>応募・出店へ</b><div class="mini">最終判断は公式要項で</div></div>
+  </div>
+</div></section>
+<section class="section" id="pricing"><div class="wrap two">
+  <div class="panel">
+    <span class="eyebrow">03 / PRICING</span><h2>料金プラン</h2>
+    <div class="plan"><b>有料プラン</b><div class="price"><small>月額</small>1,480<small>円</small></div><p>条件に合う案件を随時ご案内</p></div>
+    <div class="plan"><b>無料プラン</b><div class="price">0<small>円</small></div><p>月1回までのご案内</p></div>
+    <div class="transition">2027年1月は移行期間として無料。課金は2027年2月から（お支払い方法は別途ご案内）</div>
+    <p class="privacy">詳しくは<a href="./terms.html">利用条件</a>をご確認ください。</p>
+  </div>
+  <div class="panel benefits">
+    <h2>登録すると</h2>
+    <p>✓ あなたの条件に合う募集をピックアップ</p>
+    <p>✓ 出店料・締切・開催日などを整理</p>
+    <p>✓ 「なぜおすすめか」を簡潔に説明</p>
+    <p>✓ 無料プランから利用可能</p>
+  </div>
+</div></section>
+<section class="section" id="about"><div class="wrap">
+  <div class="panel about">
+    <span class="eyebrow">04 / ABOUT US</span><h2>運営者について</h2>
+    <p><b>サービス名：</b>出店レーダー</p>
+    <p><b>運営：</b>藤浪（個人事業として運営しています）</p>
+    <p><b>事業内容：</b>キッチンカー事業者向けに、公開されている出店募集を横断して探し、各店舗の条件（営業エリア・車両サイズ・出店料の上限など）と照らしてご案内するサービスです。募集条件の確認や、申込締切の管理も行います。</p>
+    <p><b>行わないこと：</b>応募や契約の代行はしません。申込は各店舗から主催者へ直接行っていただきます。出店の可否や売上を保証するものでもありません。</p>
+    <p><b>現在の状況</b><br>2026年12月時点：登録店舗は20店舗、出店決定は2件。2027年1月1日から正式版としてスタートします。</p>
+    <p><b>連絡先：</b>メール <a href="mailto:7324namix@gmail.com">7324namix@gmail.com</a> ／ Instagram @shutten_radar ／ LINE公式アカウント（プロフィールのリンクから）</p>
+  </div>
+</div></section>
+<section id="entry" class="section alt"><div class="wrap">
+  <div class="section-heading"><span class="eyebrow">05 / REGISTRATION</span><h2>ご登録</h2></div>
+  <p class="sub">所要時間は約3分です。</p>
+  <div class="formbox">
+<form id="betaForm"><div class="formgrid">
+    <div class="field"><label> 店舗名・屋号 * </label><input name="shop" required maxlength="100"></div>
+    <div class="field"><label> ご担当者名 * </label><input name="name" required maxlength="100"></div>
+    <div class="field"><label> メールアドレス * </label><input name="email" type="email" required maxlength="200"></div>
+    <div class="field"><label> Instagramアカウント </label><input name="instagram" placeholder="@example" maxlength="100"></div>
+    <div class="field"><label> 主な拠点 * </label><input name="base" placeholder="例：東京都世田谷区" required maxlength="100"></div>
+    <div class="field"><label> 営業可能エリア * </label><input name="area" placeholder="例：東京23区、多摩地域、神奈川県" required maxlength="300"></div>
+    <div class="field"><label> 主な販売商品 * </label><input name="product" placeholder="例：クレープ、コーヒー" required maxlength="300"></div>
+    <div class="field"><label> 営業許可を取得している地域 * </label><input name="license" placeholder="例：東京都、神奈川県" required maxlength="300"></div>
+    <div class="field"><label> 出店可能な曜日 * </label><select name="days" required><option value="">選択してください</option><option>平日中心</option><option>土日祝中心</option><option>曜日問わず</option><option>その他</option></select></div>
+    <div class="field"><label> 希望する出店タイプ * </label><select name="type" required><option value="">選択してください</option><option>イベント・祭り</option><option>マルシェ</option><option>商業施設</option><option>オフィスランチ</option><option>公園・公共施設</option><option>学校・スポーツイベント</option><option>常設・定期出店</option><option>特にこだわらない</option></select></div>
+    <div class="field"><label> 出店料の希望上限 * </label><select name="fee" required><option value="">選択してください</option><option>無料のみ</option><option>〜3,000円</option><option>〜5,000円</option><option>〜10,000円</option><option>〜20,000円</option><option>条件次第</option><option>特に上限なし</option></select></div>
+    <div class="field"><label> 遠征可能範囲 </label><select name="distance"><option>未設定</option><option>拠点から30分程度</option><option>拠点から1時間程度</option><option>拠点から2時間程度</option><option>距離はあまり気にしない</option></select></div>
+    <div class="field"><label> PL保険 </label><select name="pl"><option>未回答</option><option>加入済み</option><option>未加入</option></select></div>
+    <div class="field"><label> 火器使用 </label><select name="fire"><option>未回答</option><option>あり</option><option>なし</option></select></div>
+    <div class="field"><label> 発電機 </label><select name="generator"><option>未回答</option><option>あり</option><option>なし</option></select></div>
+    <div class="field"><label> 車両のおおよそのサイズ </label><input name="size" placeholder="例：軽バン、1.5t車など" maxlength="100"></div>
+    <div class="field full"><label> 特に探している出店先・ご希望 </label><textarea name="wish" placeholder="例：多摩地域の土日イベントを探している、出店料1万円以下希望など" maxlength="1000"></textarea></div>
+    <div class="field full"><label class="checkrow"><input type="checkbox" name="consent" value="yes" required style="width:auto;margin-top:4px"><span> 登録情報を、出店募集のマッチング・ご連絡・サービス改善の目的で利用することに同意します。 <a href="./privacy.html" target="_blank" rel="noopener"> プライバシーポリシー </a>・<a href="./terms.html" target="_blank" rel="noopener">利用条件</a></span></label></div>
+    <!-- BOT対策 -->
+    <div style="position:absolute;left:-9999px" aria-hidden="true"><label> Website <input name="company_website" tabindex="-1" autocomplete="off"></label></div>
+    <div class="field full"><button class="submit" id="submitBtn" type="submit"> 登録する </button><div id="successMessage" class="message success"> 登録を受け付けました。<br> ご登録ありがとうございます。<br> 条件に合いそうな出店募集を確認し、順次ご案内いたします。 </div><div id="errorMessage" class="message error"> 通信エラーが発生しました。<br> 通信環境をご確認のうえ、 時間をおいてもう一度お試しください。 </div></div>
+  </div>
 </form>
-
-
-<div class="notice">
-
-本サービスは、
-公開情報をもとに出店募集情報を探索・整理する試験サービスです。
-
-応募資格、出店可否、売上等を保証するものではありません。
-
-</div>
-
-</div>
-
-</div>
-
-</section>
-
-
-<footer class="footer">
-
-<div class="wrap">
-
-© 2026 出店レーダーβ
-｜
-βテスト用プロトタイプ
-
-</div>
-
-</footer>
-
-
+    <div class="notice">本サービスは、公開情報をもとに出店募集情報を探索・整理するサービスです。応募資格、出店可否、売上等を保証するものではありません。最終的な条件は必ず主催者の公式情報をご確認ください。</div>
+  </div>
+</div></section>
+</main>
+<footer class="footer"><div class="wrap">
+  <span>© 2026 出店レーダー</span>
+  <nav aria-label="フッター"><a href="./terms.html">利用条件</a><a href="./privacy.html">プライバシーポリシー</a></nav>
+</div></footer>
 <script>
-
 const form =
 document.getElementById("betaForm");
-
 const submitBtn =
 document.getElementById("submitBtn");
-
 const successMessage =
 document.getElementById("successMessage");
-
 const errorMessage =
 document.getElementById("errorMessage");
-
-
 let submitting = false;
-
-
 form.addEventListener(
 "submit",
 async function(event){
-
 event.preventDefault();
-
-
 if(submitting){
 return;
 }
-
-
 successMessage.style.display =
 "none";
-
 errorMessage.style.display =
 "none";
-
-
 if(
 !FORM_ENDPOINT ||
 FORM_ENDPOINT.includes("PASTE_YOUR_")
 ){
-
 alert(
 "フォームの送信先が設定されていません。"
 );
-
 return;
-
 }
-
-
 if(!form.reportValidity()){
 return;
 }
-
-
 submitting = true;
-
 submitBtn.disabled = true;
-
 submitBtn.textContent =
 "送信中…";
-
-
 try{
-
-
 const formData =
 new FormData(form);
-
-
 /*
 送信元識別
 */
@@ -1440,8 +352,6 @@ formData.append(
 "source",
 "github_pages"
 );
-
-
 /*
 送信日時
 */
@@ -1449,12 +359,8 @@ formData.append(
 "client_timestamp",
 new Date().toISOString()
 );
-
-
 const body =
 new URLSearchParams(formData);
-
-
 /*
 Google Apps Script は
 GitHub Pagesとは別ドメインのため
@@ -1468,28 +374,18 @@ mode:"no-cors",
 body:body
 }
 );
-
-
 /*
 送信完了
 */
 successMessage.style.display =
 "block";
-
-
 errorMessage.style.display =
 "none";
-
-
 successMessage.scrollIntoView({
 behavior:"smooth",
 block:"center"
 });
-
-
 form.reset();
-
-
 /*
 短時間で戻るボタン等を押した際の
 再送信事故を減らす
@@ -1498,43 +394,24 @@ sessionStorage.setItem(
 "shuttenRadarSubmitted",
 Date.now().toString()
 );
-
-
 }catch(error){
-
-
 console.error(
 "Form submission error:",
 error
 );
-
-
 errorMessage.style.display =
 "block";
-
-
 errorMessage.scrollIntoView({
 behavior:"smooth",
 block:"center"
 });
-
-
 }finally{
-
-
 submitting = false;
-
 submitBtn.disabled = false;
-
 submitBtn.textContent =
-"無料βモニターに登録する";
-
-
+"登録する";
 }
-
 });
-
 </script>
-
 </body>
 </html>
